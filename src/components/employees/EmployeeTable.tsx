@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { EmployeeRecord } from "@/data/employees";
 import { EmployeeStatusBadge } from "@/components/employees/EmployeeStatusBadge";
 
@@ -52,9 +53,12 @@ export function EmployeeTable({ records }: { records: EmployeeRecord[] }) {
                 </td>
                 <td className="px-4 py-3.5">
                   <div className="flex items-center gap-1 text-[12.5px] font-semibold text-accent">
-                    <button type="button" className="hover:text-accent-hover">
+                    <Link
+                      href={`/super-admin/employees/${employee.id}`}
+                      className="hover:text-accent-hover"
+                    >
                       View
-                    </button>
+                    </Link>
                     <span className="text-muted-light">·</span>
                     <button type="button" className="hover:text-accent-hover">
                       Edit

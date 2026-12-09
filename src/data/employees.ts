@@ -10,6 +10,17 @@ export type EmployeeRecord = {
   type: string;
   status: EmployeeStatus;
   assignedHr: string | null;
+  /** Profile fields shown on the employee detail page (null → em dash). */
+  dateOfBirth: string | null;
+  personalEmail: string | null;
+  phone: string | null;
+  address: string | null;
+  emergencyContact: string | null;
+  reportingManager: string | null;
+  /** Employment type on the detail card; null when unset in the profile. */
+  profileEmploymentType: string | null;
+  lastLogin: string | null;
+  failedAttempts: number;
 };
 
 export const employeeRecords: EmployeeRecord[] = [
@@ -23,6 +34,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Active",
     assignedHr: "Sarah Khan",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0002",
@@ -34,6 +54,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Active",
     assignedHr: null,
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0003",
@@ -45,6 +74,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Active",
     assignedHr: "Sarah Khan",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0004",
@@ -56,6 +94,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "On Leave",
     assignedHr: "Ahmed Ali",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0005",
@@ -67,6 +114,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Active",
     assignedHr: "Sarah Khan",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0006",
@@ -78,6 +134,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Active",
     assignedHr: "Ahmed Ali",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0007",
@@ -89,6 +154,15 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Inactive",
     assignedHr: "Sarah Khan",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
   {
     id: "EMP-0008",
@@ -100,8 +174,23 @@ export const employeeRecords: EmployeeRecord[] = [
     type: "Full-time",
     status: "Active",
     assignedHr: "Ahmed Ali",
+    dateOfBirth: null,
+    personalEmail: null,
+    phone: null,
+    address: null,
+    emergencyContact: null,
+    reportingManager: null,
+    profileEmploymentType: null,
+    lastLogin: null,
+    failedAttempts: 0,
   },
 ];
+
+export function getEmployeeById(id: string) {
+  return employeeRecords.find(
+    (employee) => employee.id.toLowerCase() === id.toLowerCase(),
+  );
+}
 
 /** Illustrative org-wide totals from the Figma (sample table is partial). */
 export const employeeDirectoryStats = {
