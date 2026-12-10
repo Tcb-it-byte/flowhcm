@@ -1,9 +1,27 @@
+import Link from "next/link";
+
 const approvals = [
-  { request: "Leave requests", pending: 5 },
-  { request: "Payroll approval", pending: 1 },
-  { request: "HR account requests", pending: 2 },
-  { request: "Attendance corrections", pending: 3 },
-];
+  {
+    request: "Leave requests",
+    pending: 5,
+    href: "/super-admin/leave",
+  },
+  {
+    request: "Payroll approval",
+    pending: 1,
+    href: "/super-admin/payroll/approvals/december-2026",
+  },
+  {
+    request: "HR account requests",
+    pending: 2,
+    href: "/super-admin/hr/requests",
+  },
+  {
+    request: "Attendance corrections",
+    pending: 3,
+    href: "/super-admin/attendance",
+  },
+] as const;
 
 export function PendingApprovalsCard() {
   return (
@@ -23,16 +41,18 @@ export function PendingApprovalsCard() {
               key={row.request}
               className="grid grid-cols-[1fr_56px_56px] items-center gap-x-3 border-b border-card-border/80 py-2.5 last:border-b-0"
             >
-              <span className="text-[12.5px] font-medium text-[#1a1a1a]">{row.request}</span>
+              <span className="text-[12.5px] font-medium text-[#1a1a1a]">
+                {row.request}
+              </span>
               <span className="text-right text-[12.5px] tabular-nums text-[#1a1a1a]">
                 {row.pending}
               </span>
-              <button
-                type="button"
+              <Link
+                href={row.href}
                 className="text-right text-[12.5px] font-semibold text-accent hover:text-accent-hover"
               >
                 Review
-              </button>
+              </Link>
             </li>
           ))}
         </ul>

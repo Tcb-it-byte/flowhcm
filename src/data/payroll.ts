@@ -20,6 +20,7 @@ export type PaymentRecord = {
   period: string;
   payable: string;
   paid: string;
+  paymentDate: string | null;
   method: string | null;
   reference: string | null;
   status: PaymentStatus;
@@ -100,8 +101,9 @@ export const paymentRecords: PaymentRecord[] = [
     period: "Nov 2026",
     payable: "$4,500",
     paid: "$4,500",
-    method: null,
-    reference: null,
+    paymentDate: "[date]",
+    method: "[method]",
+    reference: "[ref]",
     status: "Paid",
   },
   {
@@ -109,11 +111,56 @@ export const paymentRecords: PaymentRecord[] = [
     period: "Nov 2026",
     payable: "$3,700",
     paid: "$3,700",
-    method: null,
-    reference: null,
+    paymentDate: "[date]",
+    method: "[method]",
+    reference: "[ref]",
     status: "Paid",
   },
+  {
+    employee: "Ahmed Ali",
+    period: "Dec 2026",
+    payable: "$3,250",
+    paid: "$0",
+    paymentDate: null,
+    method: null,
+    reference: null,
+    status: "Pending",
+  },
+  {
+    employee: "[employee]",
+    period: "Dec 2026",
+    payable: "[amount]",
+    paid: "[amount]",
+    paymentDate: "[date]",
+    method: "[method]",
+    reference: "[ref]",
+    status: "Failed",
+  },
+  {
+    employee: "[employee]",
+    period: "Dec 2026",
+    payable: "[amount]",
+    paid: "[amount]",
+    paymentDate: "[date]",
+    method: "[method]",
+    reference: "[ref]",
+    status: "Processing",
+  },
 ];
+
+/** Figma Payment Records summary cards use placeholders. */
+export const paymentRecordsStats = [
+  { label: "Pending", value: "[n]" },
+  { label: "Processing", value: "[n]" },
+  { label: "Paid", value: "[n]" },
+  { label: "Failed", value: "[n]" },
+  { label: "Partially Paid", value: "[n]" },
+] as const;
+
+export const paymentRecordsFooterNote =
+  "Sample data. Statuses: Pending, Processing, Paid, Failed, Partially paid. Full payment credentials are never shown or logged.";
+
+export const paymentRecordsRestriction = payrollOverviewRestriction;
 
 export const decemberApproval = {
   title: "Payroll Approval — December 2026",

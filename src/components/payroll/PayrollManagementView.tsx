@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PaymentsPanel } from "@/components/payroll/PaymentsPanel";
 import { PayslipsPanel } from "@/components/payroll/PayslipsPanel";
 import { PayrollStatCard } from "@/components/payroll/PayrollStatCard";
 import { PayrollStatusBadge } from "@/components/payroll/PayrollStatusBadge";
@@ -245,9 +246,9 @@ function RunsPanel() {
               </tr>
             </thead>
             <tbody>
-              {paymentRecords.map((row) => (
+              {paymentRecords.map((row, index) => (
                 <tr
-                  key={`${row.employee}-${row.period}`}
+                  key={`${row.employee}-${row.period}-${row.status}-${index}`}
                   className="border-b border-card-border/80 last:border-b-0"
                 >
                   <td className="py-3.5 pr-4 text-[13px] font-semibold text-[#1a1a1a]">
@@ -342,6 +343,36 @@ function headerForTab(tab: Tab) {
     };
   }
 
+  if (tab === "Payments") {
+    return {
+      title: "Payment Records",
+      subtitle: (
+        <span>
+          <Link href="/super-admin/payroll" className="hover:text-[#1a1a1a]">
+            Payroll & Salary
+          </Link>
+          {" / Payments"}
+        </span>
+      ),
+      actions: (
+        <>
+          <button
+            type="button"
+            className="inline-flex h-9 items-center rounded-[4px] border border-card-border bg-card px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-white"
+          >
+            Export
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-9 items-center rounded-[4px] bg-accent px-3.5 text-[12px] font-bold uppercase tracking-[0.05em] text-[#1a1a1a] transition-colors hover:bg-accent-hover"
+          >
+            Mark as Paid
+          </button>
+        </>
+      ),
+    };
+  }
+
   return {
     title: "Payroll & Salary",
     subtitle: "Restricted: payroll visibility requires salary permission",
@@ -397,10 +428,12 @@ export function PayrollManagementView() {
         {activeTab === "Overview" ? <OverviewPanel /> : null}
         {activeTab === "Runs" ? <RunsPanel /> : null}
         {activeTab === "Salary" ? <SalaryPanel /> : null}
+        {activeTab === "Payments" ? <PaymentsPanel /> : null}
         {activeTab === "Payslips" ? <PayslipsPanel /> : null}
         {activeTab !== "Overview" &&
         activeTab !== "Runs" &&
         activeTab !== "Salary" &&
+        activeTab !== "Payments" &&
         activeTab !== "Payslips" ? (
           <PlaceholderPanel
             title={activeTab}
