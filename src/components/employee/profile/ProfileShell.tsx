@@ -28,12 +28,20 @@ export function ProfileShell({
         title="My Profile"
         actions={
           showRequestChange ? (
-            <Link
-              href="/employee/profile/change"
-              className="inline-flex h-9 items-center justify-center rounded-[4px] bg-accent px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-accent-hover"
-            >
-              Request a change
-            </Link>
+            <>
+              <Link
+                href="/employee/profile/edit"
+                className="inline-flex h-9 items-center justify-center rounded-[4px] border border-[#1a1a1a] bg-card px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-[#fafaf7]"
+              >
+                Edit profile
+              </Link>
+              <Link
+                href="/employee/profile/change"
+                className="inline-flex h-9 items-center justify-center rounded-[4px] bg-accent px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-accent-hover"
+              >
+                Request a change
+              </Link>
+            </>
           ) : undefined
         }
       />

@@ -39,9 +39,7 @@ export function SidebarNav() {
       <nav className="sidebar-scroll flex-1 space-y-0.5 overflow-y-auto px-2.5 pb-3 pt-2">
         {navItems.map((item) => {
           const active =
-            pathname === item.href ||
-            (item.href !== "/employee/dashboard" &&
-              pathname.startsWith(`${item.href}/`));
+            pathname === item.href || pathname.startsWith(`${item.href}/`);
           const Icon = item.icon;
 
           return (

@@ -57,7 +57,7 @@ export const todayAttendanceEvents: AttendanceEvent[] = [
 ];
 
 export const employeeQuickActions = [
-  { href: "/employee/leave", label: "Apply for leave" },
+  { href: "/employee/leave/apply", label: "Apply for leave" },
   { href: "/employee/timesheets", label: "View timesheet" },
   { href: "/employee/payroll", label: "View payslip" },
   { href: "/employee/support", label: "Open support request" },

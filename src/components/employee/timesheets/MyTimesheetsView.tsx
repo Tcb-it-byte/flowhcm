@@ -100,14 +100,14 @@ export function MyTimesheetsView() {
                   <td className="py-3">
                     {row.action === "correction" ? (
                       <Link
-                        href="/employee/timesheets/correction"
+                        href={`/employee/timesheets/${row.dateKey}`}
                         className="inline-flex h-8 items-center justify-center rounded-[4px] border border-[#1a1a1a] bg-card px-3 text-[12px] font-semibold text-[#1a1a1a] transition-colors hover:bg-[#fafaf7]"
                       >
                         Request correction
                       </Link>
                     ) : (
                       <Link
-                        href={`/employee/attendance/detail?date=${row.dateKey}`}
+                        href={`/employee/timesheets/${row.dateKey}`}
                         className="inline-flex h-8 items-center justify-center rounded-[4px] border border-[#1a1a1a] bg-card px-3 text-[12px] font-semibold text-[#1a1a1a] transition-colors hover:bg-[#fafaf7]"
                       >
                         Details

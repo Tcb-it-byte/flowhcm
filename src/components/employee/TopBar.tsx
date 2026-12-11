@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
-import { Bell } from "lucide-react";
-import { employeeDashboardProfile } from "@/data/employee-dashboard";
+import { TopBarMenus } from "@/components/employee/TopBarMenus";
 
 type TopBarProps = {
   section?: string;
@@ -22,20 +21,7 @@ export function TopBar({
 
       <div className="flex shrink-0 items-center gap-2">
         {actions}
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-card-border bg-card text-[#333] transition-colors hover:bg-white"
-        >
-          <Bell className="h-[15px] w-[15px]" strokeWidth={1.75} />
-        </button>
-
-        <div
-          aria-label={`${employeeDashboardProfile.fullName} profile`}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111] text-[11px] font-semibold text-white"
-        >
-          {employeeDashboardProfile.initials}
-        </div>
+        <TopBarMenus />
       </div>
     </div>
   );

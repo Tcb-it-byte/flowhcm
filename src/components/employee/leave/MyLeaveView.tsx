@@ -23,12 +23,12 @@ export function MyLeaveView() {
       <PageHeading
         title="My Leave"
         actions={
-          <a
-            href="#apply-leave"
+          <Link
+            href="/employee/leave/apply"
             className="inline-flex h-9 items-center justify-center rounded-[4px] bg-accent px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-accent-hover"
           >
             Apply for leave
-          </a>
+          </Link>
         }
       />
 

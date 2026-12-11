@@ -118,7 +118,7 @@ export function GhlTodayView() {
             </h2>
             <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <Link
-                href="/employee/attendance/report-issue"
+                href="/employee/attendance/ghl-issues"
                 className="inline-flex h-10 items-center justify-center rounded-[4px] border border-[#1a1a1a] bg-card px-3 text-center text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-[#fafaf7]"
               >
                 Report GHL issue
