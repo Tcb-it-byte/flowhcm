@@ -1,27 +1,44 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { rethrowControlFlow } from "@/lib/control-flow";
+import { countPendingHrRequests } from "@/server/services/hr";
 
 const approvals = [
   {
     request: "Leave requests",
     pending: 5,
     href: "/super-admin/leave",
+    live: false,
   },
   {
     request: "Payroll approval",
     pending: 1,
     href: "/super-admin/payroll/approvals/december-2026",
+    live: false,
   },
   {
     request: "HR account requests",
-    pending: 2,
+    pending: 0,
     href: "/super-admin/hr/requests",
+    live: true,
   },
   {
     request: "Attendance corrections",
     pending: 3,
     href: "/super-admin/attendance",
+    live: false,
   },
 ] as const;
+
+async function HrRequestPendingValue() {
+  let count: number | null = null;
+  try {
+    count = await countPendingHrRequests();
+  } catch (error) {
+    rethrowControlFlow(error);
+  }
+  return <>{count ?? "—"}</>;
+}
 
 export function PendingApprovalsCard() {
   return (
@@ -45,7 +62,13 @@ export function PendingApprovalsCard() {
                 {row.request}
               </span>
               <span className="text-right text-[12.5px] tabular-nums text-[#1a1a1a]">
-                {row.pending}
+                {row.live ? (
+                  <Suspense fallback={<span className="text-muted-light">…</span>}>
+                    <HrRequestPendingValue />
+                  </Suspense>
+                ) : (
+                  row.pending
+                )}
               </span>
               <Link
                 href={row.href}

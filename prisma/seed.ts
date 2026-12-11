@@ -129,6 +129,12 @@ const PERMISSIONS: Array<{
     description: "Export payroll",
   },
   {
+    key: "payroll.reports.view",
+    module: "payroll",
+    action: "reports.view",
+    description: "View payroll reports",
+  },
+  {
     key: "admin.hr",
     module: "admin",
     action: "hr",
@@ -161,6 +167,40 @@ const PERMISSIONS: Array<{
 ];
 
 const SYSTEM_ROLES = ["Super Admin", "HR", "Employee"] as const;
+
+const HR_ROLE_PERMISSIONS = [
+  "employee.view",
+  "employee.create",
+  "employee.edit",
+  "employee.documents",
+  "attendance.view.all",
+  "attendance.approve",
+  "leave.view",
+  "leave.approve",
+  "leave.reject",
+] as const;
+
+const DEPARTMENT_NAMES = [
+  "Management",
+  "Human Resources",
+  "Finance & Accounting",
+  "Administration",
+  "Sales & Marketing",
+  "Operations",
+  "Construction / Field Operations",
+  "Customer Support",
+] as const;
+
+const DESIGNATIONS: Array<{ name: string; department: (typeof DEPARTMENT_NAMES)[number] }> = [
+  { name: "Director", department: "Management" },
+  { name: "HR Manager", department: "Human Resources" },
+  { name: "HR Executive", department: "Human Resources" },
+  { name: "Accountant", department: "Finance & Accounting" },
+  { name: "Operations Manager", department: "Operations" },
+  { name: "Project Manager", department: "Operations" },
+  { name: "Site Supervisor", department: "Construction / Field Operations" },
+  { name: "Technician", department: "Construction / Field Operations" },
+];
 
 async function main() {
   const email = process.env.SEED_ADMIN_EMAIL?.trim();
@@ -207,8 +247,9 @@ async function main() {
   );
 
   const superAdminRole = roles.find((role) => role.name === "Super Admin");
-  if (!superAdminRole) {
-    throw new Error("Failed to upsert Super Admin role.");
+  const hrRole = roles.find((role) => role.name === "HR");
+  if (!superAdminRole || !hrRole) {
+    throw new Error("Failed to upsert Super Admin or HR role.");
   }
 
   const permissions = [];
@@ -253,6 +294,84 @@ async function main() {
     });
   }
 
+  for (const key of HR_ROLE_PERMISSIONS) {
+    const permission = permissions.find((row) => row.key === key);
+    if (!permission) {
+      throw new Error(`Missing permission ${key}`);
+    }
+    await prisma.rolePermission.upsert({
+      where: {
+        roleId_permissionId: {
+          roleId: hrRole.id,
+          permissionId: permission.id,
+        },
+      },
+      update: {
+        tenantId: tenant.id,
+        dataScope: null,
+      },
+      create: {
+        tenantId: tenant.id,
+        roleId: hrRole.id,
+        permissionId: permission.id,
+        dataScope: null,
+      },
+    });
+  }
+
+  await prisma.rolePermission.deleteMany({
+    where: {
+      roleId: hrRole.id,
+      permission: {
+        key: { notIn: [...HR_ROLE_PERMISSIONS] },
+      },
+    },
+  });
+
+  const departmentIds = new Map<string, string>();
+  for (const name of DEPARTMENT_NAMES) {
+    const department = await prisma.department.upsert({
+      where: {
+        tenantId_name: {
+          tenantId: tenant.id,
+          name,
+        },
+      },
+      update: { status: "ACTIVE" },
+      create: {
+        tenantId: tenant.id,
+        name,
+        status: "ACTIVE",
+      },
+    });
+    departmentIds.set(name, department.id);
+  }
+
+  for (const item of DESIGNATIONS) {
+    const departmentId = departmentIds.get(item.department);
+    if (!departmentId) {
+      throw new Error(`Missing department ${item.department}`);
+    }
+    await prisma.designation.upsert({
+      where: {
+        departmentId_name: {
+          departmentId,
+          name: item.name,
+        },
+      },
+      update: {
+        tenantId: tenant.id,
+        status: "ACTIVE",
+      },
+      create: {
+        tenantId: tenant.id,
+        departmentId,
+        name: item.name,
+        status: "ACTIVE",
+      },
+    });
+  }
+
   await prisma.companySetting.upsert({
     where: {
       tenantId_key: {
@@ -286,6 +405,7 @@ async function main() {
       },
     },
     update: {
+      name: "Super Admin",
       passwordHash,
       status: "ACTIVE",
       failedLogins: 0,
@@ -294,6 +414,7 @@ async function main() {
     create: {
       tenantId: tenant.id,
       email,
+      name: "Super Admin",
       passwordHash,
       status: "ACTIVE",
       failedLogins: 0,
@@ -316,7 +437,7 @@ async function main() {
   });
 
   console.log(
-    `Seed complete: tenant="${tenant.name}", roles=${roles.length}, permissions=${permissions.length}, admin=${email}`,
+    `Seed complete: tenant="${tenant.name}", roles=${roles.length}, permissions=${permissions.length}, departments=${DEPARTMENT_NAMES.length}, designations=${DESIGNATIONS.length}`,
   );
 }
 

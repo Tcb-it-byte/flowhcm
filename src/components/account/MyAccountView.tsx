@@ -6,6 +6,10 @@ import {
   accountPreferenceDefaults,
   accountSessions,
 } from "@/data/account";
+import {
+  logoutAction,
+  logoutAllDevicesAction,
+} from "@/lib/auth/logout";
 
 const fieldClass =
   "h-10 w-full rounded-[4px] border border-card-border bg-white px-3 text-[13px] text-[#1a1a1a] outline-none focus:border-accent";
@@ -13,7 +17,12 @@ const fieldClass =
 const labelClass =
   "mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted";
 
-export function MyAccountView() {
+type MyAccountViewProps = {
+  name: string;
+  email: string;
+};
+
+export function MyAccountView({ name, email }: MyAccountViewProps) {
   const [notifications, setNotifications] = useState<string>(
     accountPreferenceDefaults.notifications,
   );
@@ -31,18 +40,22 @@ export function MyAccountView() {
         subtitle="Super Admin profile and security"
         actions={
           <>
-            <button
-              type="button"
-              className="inline-flex h-9 items-center rounded-[4px] border border-card-border bg-card px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-white"
-            >
-              Log out of all devices
-            </button>
-            <button
-              type="button"
-              className="inline-flex h-9 items-center rounded-[4px] border border-card-border bg-card px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-white"
-            >
-              Log out
-            </button>
+            <form action={logoutAllDevicesAction}>
+              <button
+                type="submit"
+                className="inline-flex h-9 items-center rounded-[4px] border border-card-border bg-card px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-white"
+              >
+                Log out of all devices
+              </button>
+            </form>
+            <form action={logoutAction}>
+              <button
+                type="submit"
+                className="inline-flex h-9 items-center rounded-[4px] border border-card-border bg-card px-3.5 text-[12.5px] font-semibold text-[#1a1a1a] transition-colors hover:bg-white"
+              >
+                Log out
+              </button>
+            </form>
           </>
         }
       />
@@ -55,11 +68,21 @@ export function MyAccountView() {
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <label className="block">
               <span className={labelClass}>Name</span>
-              <input type="text" className={fieldClass} />
+              <input
+                type="text"
+                defaultValue={name}
+                className={fieldClass}
+                readOnly
+              />
             </label>
             <label className="block">
               <span className={labelClass}>Email</span>
-              <input type="email" className={fieldClass} />
+              <input
+                type="email"
+                defaultValue={email}
+                className={fieldClass}
+                readOnly
+              />
             </label>
             <label className="block">
               <span className={labelClass}>Phone</span>

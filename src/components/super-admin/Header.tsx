@@ -1,19 +1,35 @@
 import { Bell, Plus } from "lucide-react";
+import { ProfileMenu } from "@/components/super-admin/ProfileMenu";
+import { getSession } from "@/lib/auth/session";
 
 type HeaderProps = {
   title?: string;
   subtitle?: string;
 };
 
-export function Header({
-  title = "Good Morning, Super Admin",
-  subtitle = "Wednesday, December 9, 2026 • Organization Control Center",
+function initialsFrom(name: string | null | undefined, email: string) {
+  const source = (name?.trim() || email).trim();
+  const parts = source.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0]![0] ?? ""}${parts[1]![0] ?? ""}`.toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase() || "SA";
+}
+
+export async function Header({
+  title,
+  subtitle = "Organization Control Center",
 }: HeaderProps) {
+  const session = await getSession();
+  const name = session?.user.name?.trim() || "Super Admin";
+  const email = session?.user.email ?? "";
+  const resolvedTitle = title ?? `Good Morning, ${name}`;
+
   return (
     <header className="mb-1 flex items-start justify-between gap-4 pb-4">
       <div>
         <h1 className="text-[24px] font-bold uppercase leading-tight tracking-[0.01em] text-[#1f1f1f]">
-          {title}
+          {resolvedTitle}
         </h1>
         <p className="mt-1.5 text-[12.5px] text-muted">{subtitle}</p>
       </div>
@@ -35,12 +51,11 @@ export function Header({
           Quick Action
         </button>
 
-        <div
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111] text-[11px] font-semibold text-white"
-          aria-label="Super Admin profile"
-        >
-          SA
-        </div>
+        <ProfileMenu
+          name={name}
+          email={email}
+          initials={initialsFrom(name, email)}
+        />
       </div>
     </header>
   );

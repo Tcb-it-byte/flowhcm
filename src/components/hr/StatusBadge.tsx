@@ -1,4 +1,4 @@
-import type { HrStatus } from "@/data/hr";
+import type { HrStatus } from "@/lib/hr-types";
 
 export function StatusBadge({ status }: { status: HrStatus }) {
   const active = status === "Active";
